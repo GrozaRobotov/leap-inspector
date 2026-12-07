@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="leap_insulator_red">
+    <static>true</static>
+    <link name="link">
+      <visual name="cap">
+        <pose>0 0 -0.006 0 0 0</pose>
+        <geometry><cylinder><radius>0.030</radius><length>0.012</length></cylinder></geometry>
+        <material><ambient>0.80 0.04 0.04 1</ambient><diffuse>0.88 0.06 0.06 1</diffuse><specular>0.35 0.20 0.20 1</specular></material>
+      </visual>
+      <visual name="core">
+        <pose>0 0 -0.075 0 0 0</pose>
+        <geometry><cylinder><radius>0.022</radius><length>0.150</length></cylinder></geometry>
+        <material><ambient>0.80 0.04 0.04 1</ambient><diffuse>0.88 0.06 0.06 1</diffuse><specular>0.35 0.20 0.20 1</specular></material>
+      </visual>
+      <visual name="shed_0">
+        <pose>0 0 -0.015 0 0 0</pose>
+        <geometry><cylinder><radius>0.050</radius><length>0.012</length></cylinder></geometry>
+        <material><ambient>0.80 0.04 0.04 1</ambient><diffuse>0.88 0.06 0.06 1</diffuse><specular>0.35 0.20 0.20 1</specular></material>
+      </visual>
+      <visual name="shed_1">
+        <pose>0 0 -0.045 0 0 0</pose>
+        <geometry><cylinder><radius>0.050</radius><length>0.012</length></cylinder></geometry>
+        <material><ambient>0.80 0.04 0.04 1</ambient><diffuse>0.88 0.06 0.06 1</diffuse><specular>0.35 0.20 0.20 1</specular></material>
+      </visual>
+      <visual name="shed_2">
+        <pose>0 0 -0.075 0 0 0</pose>
+        <geometry><cylinder><radius>0.050</radius><length>0.012</length></cylinder></geometry>
+        <material><ambient>0.80 0.04 0.04 1</ambient><diffuse>0.88 0.06 0.06 1</diffuse><specular>0.35 0.20 0.20 1</specular></material>
+      </visual>
+      <visual name="shed_3">
+        <pose>0 0 -0.105 0 0 0</pose>
+        <geometry><cylinder><radius>0.050</radius><length>0.012</length></cylinder></geometry>
+        <material><ambient>0.80 0.04 0.04 1</ambient><diffuse>0.88 0.06 0.06 1</diffuse><specular>0.35 0.20 0.20 1</specular></material>
+      </visual>
+      <visual name="shed_4">
+        <pose>0 0 -0.135 0 0 0</pose>
+        <geometry><cylinder><radius>0.050</radius><length>0.012</length></cylinder></geometry>
+        <material><ambient>0.80 0.04 0.04 1</ambient><diffuse>0.88 0.06 0.06 1</diffuse><specular>0.35 0.20 0.20 1</specular></material>
+      </visual>
+    </link>
+  </model>
+</sdf>
+
+

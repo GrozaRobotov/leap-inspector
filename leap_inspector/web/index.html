@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Обследование ЛЭП · Клевер 5</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">ЛЭП</div>
+      <div class="brand-text">
+        <h1>Обследование линий электропередачи</h1>
+        <p>Клевер 5 · ROS 2 · Gazebo · карта aruco_map</p>
+      </div>
+    </div>
+    <div class="statusline">
+      <span id="state-chip" class="chip chip-idle">ожидание</span>
+      <span id="state-detail" class="muted"></span>
+    </div>
+    <div class="controls">
+      <button id="btn-start" class="btn btn-primary">Старт</button>
+      <button id="btn-stop" class="btn btn-warning" disabled>Стоп</button>
+      <button id="btn-kill" class="btn btn-danger" disabled>Kill switch</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel map-panel">
+      <div class="panel-head">
+        <h2>2D-карта</h2>
+        <span id="map-info" class="muted"></span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="map" width="920" height="920"></canvas>
+        <div id="map-empty" class="map" hidden>
+          <br /
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch state-ok"></i>исправен</span>
+        <span><i class="swatch state-wear"></i>износ</span>
+        <span><i class="swatch state-defect"></i>дефект</span>
+        <span><i class="swatch tower"></i>опора</span>
+        <span><i class="swatch wire"></i>провод</span>
+        <span><i class="swatch marker"></i>ArUco-маркер</span>
+        <span><i class="swatch start"></i>точка старта</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Найденные изоляторы</h2>
+          <span id="counters" class="muted">0 / 12</span>
+        </div>
+        <div class="table-wrap">
+          <table id="insulator-table">
+            <thead>
+              <tr>
+                <th>Опора</th>
+                <th>x, м</th>
+                <th>y, м</th>
+                <th>№</th>
+                <th>Цвет</th>
+                <th>Состояние</th>
+                <th>Увер.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="7" class="muted">Пока нет данных</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel camera-panel">
+        <div class="panel-head">
+          <h2>Камера</h2>
+          <select id="camera-select" aria-label="Камера">
+            <option value="front_camera">фронтальная</option>
+            <option value="main_camera">нижняя</option>
+          </select>
+        </div>
+        <div class="camera-wrap">
+          <img id="camera-stream" alt="Поток с камеры" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Журнал</h2></div>
+        <div id="log" class="log">Готово к работе.</div>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    НТО · Летающая робототехника · этап 2 ·
+    результаты приходят из топика <code>/insulators</code>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
