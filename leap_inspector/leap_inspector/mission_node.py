@@ -52,6 +52,8 @@ from .vision import (
     transform_to_matrix,
 )
 
+from mavros_msgs.srv import CommandLong
+
 COLOR_TO_STATE = {"black": "ok", "brown": "wear", "red": "defect"}
 CAMERA_FRAME = "front_camera_link"
 
@@ -125,6 +127,8 @@ class MissionNode(Clover2):
         self.create_service(Trigger, "~/start", self._on_start)
         self.create_service(Trigger, "~/stop", self._on_stop)
         self.create_service(Trigger, "~/kill", self._on_kill)
+
+        self.client = self.create_client(CommandLong, '/mavros/cmd/command')
 
         self._tf_buffer = Buffer()
         self._tf_listener = TransformListener(self._tf_buffer, self)
@@ -327,8 +331,30 @@ class MissionNode(Clover2):
     def _disarm_now(self) -> None:
         try:
             if self.is_armed():
-                self.disarm()
-                self.get_logger().warn("Kill switch: двигатели остановлены")
+                if not self.client.service_is_ready():
+                    self.get_logger().error('Сервис /mavros/cmd/command не готов!')
+                    return
+                req = CommandLong.Request()
+                req.broadcast = False
+                req.command = 400      # MAV_CMD_COMPONENT_ARM_DISARM
+                req.confirmation = 0
+                req.param1 = 0.0       # 0 = disarm
+                req.param2 = 21196.0   # Force Disarm
+                
+                future = self.client.call_async(req)
+                # self.disarm()
+
+                timeout = 2.0
+                start = time.time()
+                while not future.done() and (time.time() - start) < timeout:
+                    time.sleep(0.05)
+
+                if future.done():
+                    res = future.result()
+                    self.get_logger().warn("Kill switch: двигатели остановлены")
+                else:
+                    self.get_logger().warn('Таймаут ожидания ответа от MAVROS для disarm')
+                
         except Exception as exc:  # noqa: BLE001
             self.get_logger().error(f"Kill switch: ошибка дизарма: {exc}")
 
