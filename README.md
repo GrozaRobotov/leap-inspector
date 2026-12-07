@@ -22,7 +22,7 @@
 | Веб-приложение оператора | `leap_inspector/web/`, `leap_inspector/leap_inspector/web_server.py` |
 | Сообщение `/insulators` | `leap_interfaces/msg/Insulator.msg` |
 | Проверка результата по эталону | `leap_inspector/leap_inspector/check_results.py` |
-| видео прохождения миссии | `video.mp4` |
+| Видео прохождения миссии | `video.mp4` |
 
 ---
 
