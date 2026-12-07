@@ -22,6 +22,7 @@
 | Веб-приложение оператора | `leap_inspector/web/`, `leap_inspector/leap_inspector/web_server.py` |
 | Сообщение `/insulators` | `leap_interfaces/msg/Insulator.msg` |
 | Проверка результата по эталону | `leap_inspector/leap_inspector/check_results.py` |
+| видео прохождения миссии | `video.mp4` |
 
 ---
 
@@ -401,5 +402,5 @@ python3 -c "import cv2; print(hasattr(cv2, 'aruco'))"
 
 ---
 
-Проект учебный; проверка задачи выполняется вручную, поэтому в репозитории
+Проверка задачи выполняется вручную, поэтому в репозитории
 оставлены воспроизводимые команды, эталон и скрипт проверки.
